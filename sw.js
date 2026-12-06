@@ -1,17 +1,15 @@
 /* ============================================
-   Calc+ — Service Worker v1.1
-   Funciona completamente sin internet
+   Calc+ — Service Worker v2.0
+   Funciona completamente sin internet.
+   La versión vive en un solo sitio: CACHE_VERSION.
    ============================================ */
 
-const CACHE_VERSION = 'v1.4';
+const CACHE_VERSION = 'v2.0';
 const CACHE_NAME = `calcplus-${CACHE_VERSION}`;
 
 const ASSETS = [
-  './',
   './index.html',
   './manifest.json',
-  './favicon.ico',
-  './apple-touch-icon.png',
   './icon-72x72.png',
   './icon-96x96.png',
   './icon-128x128.png',
@@ -90,7 +88,7 @@ self.addEventListener('fetch', event => {
   );
 });
 
-/* ── Mensaje para forzar actualización ── */
+/* ── Mensaje para forzar actualización (la página recarga sola) ── */
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();

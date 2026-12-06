@@ -1,62 +1,113 @@
 {
-  "id": "com.calcplus.app",
-  "name": "Calc+ Calculadora Inteligente",
-  "short_name": "Calc+",
-  "description": "Calculadora inteligente con control de gastos, presupuesto dinámico, lista de compra con cambio de moneda, descuentos visuales y split de gastos. Funciona 100% sin internet.",
-  "start_url": "./index.html?source=pwa",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "orientation": "portrait",
   "background_color": "#000000",
-  "theme_color": "#000000",
-  "lang": "es",
+  "categories": [
+    "utilities",
+    "finance",
+    "productivity"
+  ],
+  "description": "Calculadora inteligente con control de gastos, presupuesto dinámico, lista de compra con cambio de moneda, descuentos visuales y split de gastos. Funciona 100% sin internet.",
   "dir": "ltr",
-  "categories": ["utilities", "finance", "productivity"],
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "icons": [
-    { "src": "icon-72x72.png",   "sizes": "72x72",   "type": "image/png" },
-    { "src": "icon-96x96.png",   "sizes": "96x96",   "type": "image/png" },
-    { "src": "icon-128x128.png", "sizes": "128x128", "type": "image/png" },
-    { "src": "icon-144x144.png", "sizes": "144x144", "type": "image/png" },
-    { "src": "icon-152x152.png", "sizes": "152x152", "type": "image/png" },
-    { "src": "icon-180x180.png", "sizes": "180x180", "type": "image/png" },
     {
-      "src": "icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "sizes": "72x72",
+      "src": "icon-72x72.png",
+      "type": "image/png"
     },
-    { "src": "icon-384x384.png", "sizes": "384x384", "type": "image/png" },
     {
-      "src": "icon-512x512.png",
+      "sizes": "96x96",
+      "src": "icon-96x96.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "128x128",
+      "src": "icon-128x128.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "144x144",
+      "src": "icon-144x144.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "152x152",
+      "src": "icon-152x152.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "180x180",
+      "src": "icon-180x180.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192x192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "384x384",
+      "src": "icon-384x384.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "icon-512x512.png",
+      "type": "image/png"
     }
   ],
+  "id": "com.calcplus.app",
+  "lang": "es",
+  "name": "Calc+ Calculadora Inteligente",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "scope": "./",
+  "short_name": "Calc+",
   "shortcuts": [
     {
+      "description": "Abrir lista de compra con control de presupuesto",
+      "icons": [
+        {
+          "sizes": "96x96",
+          "src": "icon-96x96.png"
+        }
+      ],
       "name": "Lista de compra",
       "short_name": "Lista",
-      "description": "Abrir lista de compra con control de presupuesto",
-      "url": "./index.html?tab=lista",
-      "icons": [{ "src": "icon-96x96.png", "sizes": "96x96" }]
+      "url": "../index.html?tab=lista"
     },
     {
+      "description": "Calcular descuentos visualmente",
+      "icons": [
+        {
+          "sizes": "96x96",
+          "src": "icon-96x96.png"
+        }
+      ],
       "name": "Calculadora de descuentos",
       "short_name": "Descuentos",
-      "description": "Calcular descuentos visualmente",
-      "url": "./index.html?tab=descuentos",
-      "icons": [{ "src": "icon-96x96.png", "sizes": "96x96" }]
+      "url": "../index.html?tab=descuentos"
     },
     {
+      "description": "Dividir gastos entre personas",
+      "icons": [
+        {
+          "sizes": "96x96",
+          "src": "icon-96x96.png"
+        }
+      ],
       "name": "Split de gastos",
       "short_name": "Split",
-      "description": "Dividir gastos entre personas",
-      "url": "./index.html?tab=split",
-      "icons": [{ "src": "icon-96x96.png", "sizes": "96x96" }]
+      "url": "../index.html?tab=split"
     }
   ],
-  "related_applications": [],
-  "prefer_related_applications": false
+  "start_url": "./index.html?source=pwa",
+  "theme_color": "#000000"
 }
