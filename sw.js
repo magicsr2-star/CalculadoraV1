@@ -1,10 +1,10 @@
 /* ============================================
-   Calc+ — Service Worker v2.0
+   Calc+ — Service Worker v2.1
    Funciona completamente sin internet.
    La versión vive en un solo sitio: CACHE_VERSION.
    ============================================ */
 
-const CACHE_VERSION = 'v2.0';
+const CACHE_VERSION = 'v2.1';
 const CACHE_NAME = `calcplus-${CACHE_VERSION}`;
 
 const ASSETS = [
