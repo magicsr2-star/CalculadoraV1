@@ -447,8 +447,8 @@ body{
 @keyframes voicePulse{0%{box-shadow:0 0 0 0 rgba(255,69,58,.45)}70%{box-shadow:0 0 0 16px rgba(255,69,58,0)}100%{box-shadow:0 0 0 0 rgba(255,69,58,0)}}
 .voice-mic:disabled{opacity:.45;box-shadow:none}
 .voice-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
-.voice-hint{font-size:11.5px;color:var(--mu);line-height:1.5;margin-top:12px;text-align:center}
-.voice-tier{margin-top:14px;border-top:1px solid var(--bd);padding-top:12px}
+.voice-hint{font-size:11.5px;color:var(--mu);line-height:1.5;margin-top:10px}
+.voice-tier{margin-top:2px}
 .voice-tier-lbl{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
 .voice-tier-row{display:flex;gap:8px;flex-wrap:wrap}
 .voice-tier-btn{flex:1;min-width:120px;background:var(--s3);border:1.5px solid var(--bd);color:var(--tx2);border-radius:13px;padding:10px 8px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1219,7 +1219,7 @@ body{
     </div>
   </div>
 </div>
-<!-- ═══════════ DICTADO POR VOZ (v2.4): grabar, revisar y confirmar ═══════════ -->
+<!-- ═══════════ DICTADO POR VOZ: escucha al tocar el micrófono; hoja mínima (escuchando / cancelar / confirmar). Niveles en Ajustes. ═══════════ -->
 <div class="voice-wrap" id="voiceWrap">
   <div class="voice-card">
     <div class="voice-head">
@@ -1245,25 +1245,6 @@ body{
       <button class="btn-secondary" id="voiceCancelBtn" style="flex:1" onclick="voiceClose()">Cancelar</button>
       <button class="voice-mic" id="voiceMicBtn" onclick="voiceMicTap()" aria-label="Grabar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></button>
       <button class="btn-primary" id="voiceOkBtn" style="display:none;flex:1" onclick="voiceConfirm()">Guardar</button>
-    </div>
-    <div class="voice-hint" id="voiceHint">El modelo de voz (40 MB) se descarga una sola vez; después el dictado funciona sin internet y el audio no sale de tu teléfono.</div>
-    <div class="voice-tier" id="voiceTierBox">
-      <div class="voice-tier-lbl">Nivel de dictado</div>
-      <div class="voice-tier-row">
-        <button class="voice-tier-btn" id="voiceTierTiny" onclick="voiceTierPick('tiny')">Rápido<small>Modelo chico · 40 MB</small></button>
-        <button class="voice-tier-btn" id="voiceTierBase" onclick="voiceTierPick('base')">Preciso<small>Entiende mejor · 77 MB</small></button>
-      </div>
-      <div class="voice-tier-row" id="voiceGpuRow" style="display:none;margin-top:8px">
-        <button class="voice-tier-btn" id="voiceTierGpu" onclick="voiceGpuToggle()">Acelerar con WebGPU<small id="voiceGpuSub"></small></button>
-      </div>
-      <div class="voice-tier-note" id="voiceTierNote"></div>
-      <div class="voice-dl" id="voiceDlBox" style="display:none">
-        <span id="voiceDlTxt"></span>
-        <div class="voice-dl-row">
-          <button class="btn-secondary" style="flex:1" onclick="voiceDlCancel()">Ahora no</button>
-          <button class="btn-primary" style="flex:1" onclick="voiceDlAccept()">Descargar</button>
-        </div>
-      </div>
     </div>
   </div>
 </div>
@@ -1476,12 +1457,33 @@ body{
     <span class="sec-lbl">Tipos de cambio</span>
     <div class="s-row"><div><div class="s-row-label">Actualizar con internet</div><div class="s-row-sub" id="fxStatus">Tipos de referencia (sin actualizar)</div></div><button class="btn-secondary" style="font-size:11px" onclick="fxUpdate(false)">Actualizar</button></div>
     <div class="divider"></div>
+    <span class="sec-lbl">Dictado por voz</span>
+    <div class="voice-tier" id="voiceTierBox">
+      <div class="voice-tier-lbl">Nivel de dictado</div>
+      <div class="voice-tier-row">
+        <button class="voice-tier-btn" id="voiceTierTiny" onclick="voiceTierPick('tiny')">Rápido<small>Modelo chico · 40 MB</small></button>
+        <button class="voice-tier-btn" id="voiceTierBase" onclick="voiceTierPick('base')">Preciso<small>Entiende mejor · 77 MB</small></button>
+      </div>
+      <div class="voice-tier-row" id="voiceGpuRow" style="display:none;margin-top:8px">
+        <button class="voice-tier-btn" id="voiceTierGpu" onclick="voiceGpuToggle()">Acelerar con WebGPU<small id="voiceGpuSub"></small></button>
+      </div>
+      <div class="voice-tier-note" id="voiceTierNote"></div>
+      <div class="voice-dl" id="voiceDlBox" style="display:none">
+        <span id="voiceDlTxt"></span>
+        <div class="voice-dl-row">
+          <button class="btn-secondary" style="flex:1" onclick="voiceDlCancel()">Ahora no</button>
+          <button class="btn-primary" style="flex:1" onclick="voiceDlAccept()">Descargar</button>
+        </div>
+      </div>
+      <div class="voice-hint" id="voiceHint">El modelo de voz (40 MB) se descarga una sola vez; después el dictado funciona sin internet y el audio no sale de tu teléfono.</div>
+    </div>
+    <div class="divider"></div>
     <span class="sec-lbl">Respaldo de datos</span>
     <div class="s-row"><div><div class="s-row-label">Exportar respaldo</div><div class="s-row-sub">Historial, listas, presupuesto y ajustes</div></div><button class="btn-secondary" style="font-size:11px" onclick="backupExport()">Exportar</button></div>
     <div class="s-row"><div><div class="s-row-label">Importar respaldo</div><div class="s-row-sub">Restaura un respaldo exportado antes</div></div><button class="btn-secondary" style="font-size:11px" onclick="document.getElementById('backupFile').click()">Importar</button></div>
     <input type="file" id="backupFile" accept=".json,application/json" style="display:none" onchange="backupImport(this)">
     <div class="divider"></div>
-    <div class="s-row"><div><div class="s-row-label">Versión</div><div class="s-row-sub" id="verSub">2.4 · Funciona sin internet · Divisas actualizables</div></div></div>
+    <div class="s-row"><div><div class="s-row-label">Versión</div><div class="s-row-sub" id="verSub">2.4.1 · Funciona sin internet · Divisas actualizables</div></div></div>
     <div class="s-row"><div><div class="s-row-label">Mantén el resultado</div><div class="s-row-sub">Copia el número al portapapeles</div></div></div>
     <div class="s-row"><button class="btn-secondary" style="width:100%;margin-top:4px" onclick="openTutorial();closeAll()">Ver tutorial de nuevo</button></div>
     <div class="divider"></div>
@@ -1506,7 +1508,7 @@ body{
    Sin eval. La cadena completa se ve siempre
    y el resultado se calcula en vivo al teclear.
 ═══════════════════════════════════════════ */
-var APP_VERSION = '2.4';
+var APP_VERSION = '2.4.1';
 var expr = '';          /* expresión interna: dígitos . + - * / ( ) % */
 var lastExpr = '';      /* expresión anterior al último "=" */
 var justEq = false;     /* se acaba de pulsar "=" */
@@ -1959,6 +1961,13 @@ function openPanel(name) {
   var el=document.getElementById(PANELS[name]); if(!el) return;
   el.classList.add('on'); elOv.classList.add('on'); activePanel=name;
   if (name==='hist') renderHist();
+  if (name==='cfg') {
+    voiceTierRender();
+    voiceDetectGpu().then(function(ok) {
+      if (!ok && vTier.device === 'webgpu') { vTier.device = 'wasm'; voiceTierSave(); }
+      voiceTierRender();
+    });
+  }
 }
 function closeAll() {
   Object.values(PANELS).forEach(function(id){ document.getElementById(id).classList.remove('on'); });
@@ -3004,7 +3013,7 @@ self.onmessage = async function(e){
 var vWorker = null, vRunId = 0, vMode = 'cart', vState = 'idle', vErrMsg = '';
 var vRec = null, vStream = null, vChunks = [], vMime = '', vRecT0 = 0, vRecTimer = null;
 var vAnalyser = null, vAudioCtx = null, vHeardVoice = false, vLastVoiceAt = 0, vNoiseFloor = null;
-var vText = '', vExprParsed = '', vPct = 0;
+var vText = '', vExprParsed = '', vPct = 0, vStarting = false;
 /* Niveles de dictado: compatible (tiny WASM, todos), preciso
    (base WASM, descarga opcional con WiFi) y rápido (WebGPU si el
    equipo lo soporta, descarga mayor solo con permiso explícito). */
@@ -3087,7 +3096,7 @@ function voiceTierRender() {
   else if (vTier.device === 'webgpu') note.textContent = 'Rápido + WebGPU: el modelo chico usando la gráfica del teléfono.';
   else note.textContent = 'Rápido: funciona en cualquier equipo, también sin internet tras la primera descarga.';
   var hint = vEl('voiceHint');
-  if (hint) hint.textContent = 'Nivel ' + (vTier.model === 'base' ? 'preciso' : 'rápido') + (vTier.device === 'webgpu' ? ' con WebGPU' : '') + ': el modelo (unos ' + VOICE_MB[voiceTierKey()] + ' MB) se descarga una sola vez; después el dictado funciona sin internet y el audio no sale de tu teléfono.';
+  if (hint) hint.textContent = 'Modelo de unos ' + VOICE_MB[voiceTierKey()] + ' MB, descarga única con WiFi. El audio no sale de tu teléfono.';
   var dl = vEl('voiceDlBox');
   if (vDlPending) {
     dl.style.display = '';
@@ -3106,7 +3115,8 @@ function voiceDlCancel() { vDlPending = null; voiceTierRender(); }
 function voiceDlAccept() {
   if (!vDlPending) return;
   if (voiceOnCellular()) {
-    vEl('voiceStatus').textContent = 'Estás con datos móviles: esta descarga se hace solo con WiFi. Conéctate a WiFi y toca Descargar otra vez.';
+    showToast('Estás con datos: esta descarga se hace solo con WiFi');
+    haptic('error');
     return;
   }
   var p = vDlPending; vDlPending = null;
@@ -3114,6 +3124,7 @@ function voiceDlAccept() {
   if (p.apply) p.apply();
   voiceTierSave();
   voiceTierRender();
+  showToast('Listo: se descargará la próxima vez que dictes con WiFi');
 }
 function voiceTierPick(model) {
   if (vState === 'recording' || vState === 'loading' || vState === 'processing') return;
@@ -3152,34 +3163,35 @@ function voiceSupported() {
     && typeof MediaRecorder !== 'undefined';
 }
 function voiceStart(mode) {
+  /* Simple: tocar el micrófono escucha de una vez, sin hoja previa
+     que pida otro toque. Los niveles viven en Ajustes. */
   haptic('light');
   vMode = mode;
   vRunId++;
   voiceStopRec(true);
-  vState = 'idle'; vText = ''; vExprParsed = ''; vPct = 0; vErrMsg = '';
+  vState = 'idle'; vText = ''; vExprParsed = ''; vPct = 0; vErrMsg = ''; vStarting = false;
   vEl('voiceTitle').textContent = mode === 'cart' ? 'Dictar artículo' : 'Dictar operación';
   vEl('voiceWrap').classList.add('on');
   voiceRender();
-  voiceDetectGpu().then(function(ok) {
-    if (!ok && vTier.device === 'webgpu') { vTier.device = 'wasm'; voiceTierSave(); }
-    voiceTierRender();
-  });
-  if (!voiceSupported()) voiceSetError('Este navegador no puede usar el dictado por voz. Prueba con Chrome actualizado en tu teléfono.');
+  if (!voiceSupported()) { voiceSetError('Este navegador no puede usar el dictado por voz. Prueba con Chrome actualizado en tu teléfono.'); return; }
+  voiceMicTap();
 }
 function voiceClose() {
   vRunId++;
   voiceStopRec(true);
-  vState = 'idle';
+  vState = 'idle'; vStarting = false;
   vEl('voiceWrap').classList.remove('on');
 }
 function voiceReset() {
+  /* «Otra vez» también escucha directo, sin paso intermedio. */
   vRunId++;
   voiceStopRec(true);
-  vState = 'idle'; vText = ''; vExprParsed = ''; vPct = 0;
+  vState = 'idle'; vText = ''; vExprParsed = ''; vPct = 0; vErrMsg = ''; vStarting = false;
   voiceRender();
+  voiceMicTap();
 }
 function voiceSetError(msg) {
-  vState = 'error'; vErrMsg = msg;
+  vState = 'error'; vErrMsg = msg; vStarting = false;
   voiceRender();
 }
 function voiceRender() {
@@ -3193,12 +3205,11 @@ function voiceRender() {
   mic.style.display = ''; mic.disabled = false; mic.classList.remove('rec');
   ok.style.display = 'none'; again.style.display = 'none'; cancel.style.display = '';
   if (vState === 'idle') {
-    st.textContent = vMode === 'cart'
-      ? 'Toca el micrófono y di el artículo con su precio: «leche 34 pesos». Termina solo cuando calles.'
-      : 'Toca el micrófono y di la operación: «treinta y cuatro más diez». Termina solo cuando calles.';
+    mic.disabled = true;
+    st.textContent = 'Abriendo el micrófono…';
   } else if (vState === 'recording') {
     mic.classList.add('rec');
-    st.textContent = 'Escuchando… 0:00 — toca el micrófono para terminar.';
+    st.textContent = 'Escuchando… 0:00';
   } else if (vState === 'loading' || vState === 'processing') {
     mic.disabled = true;
     bar.style.display = '';
@@ -3213,10 +3224,10 @@ function voiceRender() {
       st.textContent = 'Entendiendo lo que dijiste…';
     }
   } else if (vState === 'confirm') {
-    mic.style.display = 'none'; cancel.style.display = 'none';
+    mic.style.display = 'none';
     again.style.display = ''; ok.style.display = '';
-    ok.textContent = vMode === 'cart' ? 'Guardar' : 'Usar operación';
-    st.textContent = 'Revisa lo que entendí: puedes corregirlo antes de guardar.';
+    ok.textContent = vMode === 'cart' ? 'Guardar' : 'Usar';
+    st.textContent = 'Esto entendí:';
     vEl('voiceHeard').style.display = '';
     vEl('voiceHeardTxt').textContent = vText;
     if (vMode === 'cart') vEl('voiceCartFields').style.display = '';
@@ -3231,28 +3242,33 @@ function voiceRender() {
 /* ── grabación con el micrófono ── */
 function voiceMicTap() {
   if (vState === 'recording') { voiceStopRec(false); return; }
-  if (vState === 'loading' || vState === 'processing' || vState === 'confirm') return;
+  if (vStarting || vState === 'loading' || vState === 'processing' || vState === 'confirm') return;
   if (!voiceSupported()) { voiceSetError('Este navegador no puede usar el dictado por voz. Prueba con Chrome actualizado en tu teléfono.'); return; }
   haptic('light');
+  vStarting = true;
+  vState = 'idle'; voiceRender();
+  var myId = vRunId;
   voiceDetectGpu().then(function(ok) {
+    if (myId !== vRunId) return null;
     if (!ok && vTier.device === 'webgpu') { vTier.device = 'wasm'; voiceTierSave(); voiceTierRender(); }
-    /* Nivel preciso/WebGPU sin descargar ni permiso: pedirlo antes de
-       grabar, nunca bajarlo en automático con datos. Si ya se aceptó
-       y solo se borró la caché, re-descarga sin preguntar, salvo con
-       datos móviles, donde vuelve a pedir permiso con WiFi. */
+    /* Nivel preciso/WebGPU sin descargar: nunca bajarlo en automático
+       con datos. Esa decisión vive en Ajustes; aquí solo se avisa. */
     return voiceNeedsDownload();
   }).then(function(needs) {
+    if (needs === null || myId !== vRunId) return;
     if (!needs) { voiceBeginRec(); return; }
     if (vTier.model === 'tiny' && vTier.device === 'wasm') { voiceBeginRec(); return; }
     if (vTier.accepted[voiceTierKey()] && !voiceOnCellular()) { voiceBeginRec(); return; }
-    voiceAskDownload(vTier.model, vTier.device, null);
-    vEl('voiceStatus').textContent = voiceOnCellular()
-      ? 'El nivel elegido aún no está descargado y estás con datos: conéctate a WiFi para bajarlo, o vuelve al nivel rápido.'
-      : 'Primero acepta la descarga del nivel elegido (solo con WiFi) o vuelve al nivel rápido.';
+    voiceSetError(voiceOnCellular()
+      ? 'Falta descargar el nivel de dictado elegido en Ajustes y estás con datos. Conéctate a WiFi y toca el micrófono otra vez.'
+      : 'Falta descargar el nivel de dictado elegido. Acéptalo en Ajustes con WiFi, o elige Rápido ahí mismo.');
   });
 }
 function voiceBeginRec() {
+  var myId = vRunId;
   navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+    if (myId !== vRunId) { stream.getTracks().forEach(function(t) { try { t.stop(); } catch(e) {} }); return; }
+    vStarting = false;
     vStream = stream; vChunks = [];
     vMime = '';
     try { if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) vMime = 'audio/webm;codecs=opus'; } catch(e) {}
@@ -3277,6 +3293,7 @@ function voiceBeginRec() {
     vRecTimer = setInterval(voiceRecTick, 150);
     voiceRender();
   }).catch(function() {
+    if (myId !== vRunId) return;
     voiceSetError('No pude usar el micrófono. Revisa que la app tenga permiso de micrófono y vuelve a intentarlo.');
   });
 }
@@ -3284,7 +3301,7 @@ function voiceRecTick() {
   if (vState !== 'recording') return;
   var now = Date.now();
   var s = Math.floor((now - vRecT0) / 1000);
-  vEl('voiceStatus').textContent = 'Escuchando… ' + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) + ' — termina solo al callar, o toca el micrófono.';
+  vEl('voiceStatus').textContent = 'Escuchando… ' + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
   if (vAnalyser) {
     var data = new Float32Array(vAnalyser.fftSize);
     vAnalyser.getFloatTimeDomainData(data);
